@@ -1,621 +1,286 @@
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vasi András — CV</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6b1d2a">
+<title>Egyházadó</title>
 <style>
-/* ── Reset & page ───────────────────────────────────────── */
-*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-
-@page { size: A4; margin: 0; }
-
-html {
-  font-family: 'Segoe UI', Calibri, Arial, sans-serif;
-  font-size: 9.2pt;
-  color: #2C3E50;
-}
-
-body {
-  width: 210mm;
-  background: white;
-  print-color-adjust: exact;
-  -webkit-print-color-adjust: exact;
-}
-
-/* ── Layout ─────────────────────────────────────────────── */
-.cv-wrap {
-  display: flex;
-  width: 210mm;
-  min-height: 297mm;
-}
-
-/* ── Sidebar ────────────────────────────────────────────── */
-.sidebar {
-  width: 69mm;
-  min-height: 297mm;
-  background: #1E2D40;
-  padding: 18pt 14pt;
-  color: #E8EDF5;
-  flex-shrink: 0;
-  print-color-adjust: exact;
-  -webkit-print-color-adjust: exact;
-}
-
-/* Photo */
-.photo-ring {
-  width: 106px; height: 106px;
-  border-radius: 50%;
-  border: 3px solid #00B4D8;
-  outline: 2.5px solid #1E2D40;
-  outline-offset: -5px;
-  margin: 0 auto 12pt;
-  display: flex; align-items: center; justify-content: center;
-  background: #2C3E50;
-  overflow: hidden;
-}
-.photo-ring img { width:100%; height:100%; object-fit:cover; }
-.photo-placeholder { font-size: 52pt; color: #8FA3B1; }
-
-/* Name block */
-.sb-name {
-  text-align: center;
-  margin-bottom: 4pt;
-}
-.sb-name h1 { font-size: 16pt; font-weight: 700; color: #E8EDF5; line-height: 1.2; }
-.sb-name .job-title { font-size: 8.5pt; color: #00B4D8; font-weight: 600; margin-top: 4pt; }
-.sb-name .job-sub   { font-size: 7pt;   color: #8FA3B1; margin-top: 2pt; }
-
-/* Section header */
-.sb-section { margin-top: 10pt; }
-.sb-section h2 {
-  font-size: 7pt; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 0.6px;
-  color: #00B4D8; margin-bottom: 3pt;
-}
-.sb-line { border: none; border-top: 0.4px solid rgba(0,180,216,0.5); margin-bottom: 6pt; }
-
-/* Contact items */
-.contact-item { display: flex; align-items: flex-start; gap: 7pt; margin-bottom: 4pt; line-height: 1.3; }
-.contact-item i { color: #00B4D8; width: 12pt; text-align: center; flex-shrink: 0; margin-top: 1pt; }
-.contact-item span { font-size: 8pt; color: #E8EDF5; }
-.contact-item a { color: #E8EDF5; text-decoration: none; }
-
-/* Skill bars */
-.skill-item { margin-bottom: 5pt; }
-.skill-label { font-size: 8pt; color: #E8EDF5; margin-bottom: 2pt; }
-.skill-track { height: 4pt; background: #2C3E50; border-radius: 2px; }
-.skill-fill  { height: 4pt; background: #00B4D8; border-radius: 2px; }
-
-/* Tech tags */
-.tags { display: flex; flex-wrap: wrap; gap: 3pt; }
-.tag {
-  background: rgba(44,62,80,0.9); color: #E8EDF5;
-  padding: 2pt 5pt; border-radius: 3px; font-size: 7pt;
-}
-
-/* Dev envs text */
-.dev-envs { font-size: 8pt; color: #E8EDF5; line-height: 1.7; }
-
-/* Language dots */
-.lang-item { margin-bottom: 6pt; }
-.lang-header { display: flex; justify-content: space-between; font-size: 8pt; margin-bottom: 3pt; }
-.lang-name  { font-weight: 700; color: #E8EDF5; }
-.lang-level { font-style: italic; color: #8FA3B1; font-size: 7pt; }
-.lang-dots  { display: flex; gap: 3pt; }
-.dot { width: 8px; height: 8px; border-radius: 50%; }
-.dot.on  { background: #00B4D8; }
-.dot.off { background: #2C3E50; }
-
-/* Education summary in sidebar */
-.sb-edu-item { margin-bottom: 6pt; }
-.sb-edu-deg  { font-size: 7.5pt; font-weight: 700; color: #00B4D8; }
-.sb-edu-inst { font-size: 7.5pt; color: #E8EDF5; margin-top: 1pt; }
-.sb-edu-year { font-size: 7pt;   color: #8FA3B1; }
-
-/* Interest items */
-.interest-item { display: flex; align-items: center; gap: 7pt; margin-bottom: 3pt; font-size: 8pt; color: #E8EDF5; }
-.interest-item i { color: #00B4D8; width: 12pt; text-align: center; }
-
-/* ── Main content ───────────────────────────────────────── */
-.main { flex: 1; padding: 18pt 20pt 18pt 18pt; background: #fff; }
-
-/* Summary box */
-.summary-box {
-  background: #E8F8FD; border: 0.5px solid rgba(0,180,216,0.3);
-  border-radius: 4px; padding: 9pt 10pt; margin-bottom: 4pt;
-  font-size: 9pt; line-height: 1.5; color: #2C3E50;
-}
-
-/* Main section header */
-.main-section { margin-top: 14pt; }
-.main-section:first-child { margin-top: 0; }
-.section-heading {
-  display: flex; align-items: center; gap: 6pt;
-  font-size: 12.5pt; font-weight: 700; color: #1E2D40;
-  margin-bottom: 4pt;
-}
-.section-heading i { color: #00B4D8; font-size: 11pt; }
-.section-hr { border: none; border-top: 1.1px solid #00B4D8; margin-bottom: 6pt; }
-
-/* Entry */
-.entry { margin-bottom: 6pt; padding-bottom: 6pt; border-bottom: 0.5px solid #E3EAF0; }
-.entry:last-child { border-bottom: none; }
-.entry-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 6pt; }
-.entry-title { font-size: 10.5pt; font-weight: 700; color: #1E2D40; line-height: 1.25; }
-.entry-date  { font-size: 7.5pt; color: #00B4D8; font-style: italic; white-space: nowrap; }
-.entry-org   { font-size: 8pt; color: #00B4D8; font-style: italic; margin-top: 2pt; }
-.entry-org i { font-size: 7.5pt; }
-.entry-desc  { font-size: 8.5pt; color: #2C3E50; margin-top: 4pt; line-height: 1.4; }
-.entry-desc ul { margin-left: 12pt; margin-top: 3pt; }
-.entry-desc li { margin-bottom: 2pt; }
-.entry-desc li::marker { color: #00B4D8; }
-.entry-tech { font-size: 7.5pt; color: #00B4D8; margin-top: 3pt; }
-.entry-tech i { font-size: 7pt; }
-
-/* Tech role sub-line */
-.entry-role { font-size: 7.5pt; color: #95A5A6; font-style: italic; margin-top: 1pt; }
-
-/* Award badge */
-.badge {
-  display: inline-block; background: #FFF8E1;
-  color: rgba(30,45,64,0.85); padding: 1.5pt 4pt;
-  border-radius: 2px; font-size: 7pt; font-weight: 700; margin-left: 5pt;
-  vertical-align: middle;
-}
-
-/* Conference entry (compact) */
-.conf-entry { margin-bottom: 5pt; padding-bottom: 5pt; border-bottom: 0.5px solid #E3EAF0; }
-.conf-entry:last-child { border-bottom: none; }
-.conf-title { font-size: 9.5pt; font-weight: 700; color: #1E2D40; line-height: 1.25; }
-.conf-info  { display: flex; justify-content: space-between; align-items: center; margin-top: 2pt; }
-.conf-event { font-size: 7.5pt; color: #00B4D8; font-style: italic; }
-.conf-date  { font-size: 7.5pt; color: #95A5A6; font-style: italic; white-space: nowrap; }
-
-/* Publication entry */
-.pub-type-label {
-  font-size: 7pt; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.5px; color: #00B4D8; margin-top: 8pt; margin-bottom: 3pt;
-}
-.pub-type-line { border: none; border-top: 0.4px solid rgba(0,180,216,0.4); margin-bottom: 5pt; }
-
-/* Award row */
-.award-row { margin-bottom: 4pt; padding-bottom: 4pt; border-bottom: 0.5px solid #E3EAF0; }
-.award-row:last-child { border-bottom: none; }
-.award-head { display: flex; justify-content: space-between; gap: 6pt; }
-.award-name { font-size: 9.5pt; font-weight: 700; color: #1E2D40; }
-.award-prize { font-size: 7.5pt; color: #00B4D8; font-style: italic; white-space: nowrap; }
-.award-org   { font-size: 7.5pt; color: #95A5A6; font-style: italic; margin-top: 1pt; }
-
-/* Print */
-@media print {
-  body { width: 210mm; }
-  .sidebar { background: #1E2D40 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .summary-box { background: #E8F8FD !important; -webkit-print-color-adjust: exact; }
-  .skill-track { background: #2C3E50 !important; }
-  .skill-fill  { background: #00B4D8 !important; }
-  .dot.on  { background: #00B4D8 !important; }
-  .dot.off { background: #2C3E50 !important; }
-  .tag { background: rgba(44,62,80,0.9) !important; }
-  .photo-ring { background: #2C3E50 !important; }
-  .badge { background: #FFF8E1 !important; }
-  .entry, .conf-entry, .award-row { page-break-inside: avoid; }
-}
+:root{color-scheme:light dark;--wine:#6b1d2a;--bg:light-dark(#fff,#1a1214);--ink:light-dark(#241a1c,#f3eaec);--mute:light-dark(#6d5c60,#b5a3a7);--line:light-dark(#d9ced0,#46363a);--acc:light-dark(#6b1d2a,#f0a3b0)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,sans-serif}
+header{background:var(--wine);color:#fff;padding:18px 16px}
+header>div,main{max-width:560px;margin:auto}
+h1{font-size:20px;margin:0 0 6px;font-weight:600}
+#sum{font-size:34px;font-weight:700;line-height:1.1}
+#sub{opacity:.85;font-size:15px;margin-top:4px}
+main{padding:16px 16px 60px}
+label{display:block;font-weight:600;margin:14px 0 5px}
+input,textarea,button{font:inherit;color:inherit;border-radius:10px}
+input,textarea{width:100%;padding:12px;border:1.5px solid var(--line);background:transparent}
+textarea{resize:vertical;display:block}
+#amount{font-size:26px;font-weight:700}
+button{min-height:46px;padding:8px 14px;border:1.5px solid var(--line);background:transparent;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+#save{flex:1;background:var(--wine);color:#fff;border-color:var(--wine);font-weight:700;min-height:54px;margin-top:10px}
+#cancel{margin-top:10px}
+#scan{width:100%;border-color:var(--acc);color:var(--acc);font-weight:700;min-height:52px}
+#smsg{margin:6px 0}
+.ln{border-top:1px solid var(--line);padding:8px 0}
+.ln button{min-height:44px;font-size:15px}
+#gps{color:var(--acc);font-weight:600}
+#hints button{text-align:left;width:100%}
+.small{font-size:14px;color:var(--mute)}
+#gmsg{margin:6px 0 0}
+#msg{min-height:26px;margin:10px 0;font-weight:600;color:var(--acc)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 8px}
+h2{font-size:20px;margin:0}
+ul{list-style:none;margin:8px 0;padding:0}
+li{border-top:1px solid var(--line);padding:12px 0}
+.l{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.l span{overflow-wrap:anywhere}.l b{white-space:nowrap}
+li p{margin:2px 0;overflow-wrap:anywhere}
+li button{font-size:15px;min-height:44px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<div class="cv-wrap">
-
-<!-- ═══════════════════════════ SIDEBAR ═══════════════════════════ -->
-<aside class="sidebar">
-
-  <!-- Photo -->
-  <div class="photo-ring">
-    <img src="photo.png" alt="Vasi András" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-    <i class="fa-solid fa-user photo-placeholder" style="display:none"></i>
-  </div>
-
-  <!-- Name -->
-  <div class="sb-name">
-    <h1>Vasi András</h1>
-    <div class="job-title">System Automation Engineer</div>
-    <div class="job-sub">Accenture &nbsp;·&nbsp; Sapientia EMTE MSc</div>
-  </div>
-
-  <!-- Elérhetőség -->
-  <div class="sb-section">
-    <h2>Elérhetőség</h2><hr class="sb-line">
-    <div class="contact-item"><i class="fa-solid fa-phone"></i><span>+40770 &bull;&bull;&bull; &bull;&bull;&bull;&bull;</span></div>
-    <div class="contact-item"><i class="fa-solid fa-envelope"></i><span><a href="mailto:vasi.a.andras@gmail.com">vasi.a.andras@gmail.com</a></span></div>
-    <div class="contact-item"><i class="fa-solid fa-location-dot"></i><span>Gyergyóalfalu, Hargita m.<br>/ Marosvásárhely</span></div>
-    <div class="contact-item"><i class="fa-solid fa-flag"></i><span>Magyar, román állampolgár</span></div>
-    <div class="contact-item"><i class="fa-solid fa-cake-candles"></i><span>2001. december 8.</span></div>
-  </div>
-
-  <!-- Programozási készségek -->
-  <div class="sb-section">
-    <h2>Programozási készségek</h2><hr class="sb-line">
-    <div class="skill-item"><div class="skill-label">C / C++</div><div class="skill-track"><div class="skill-fill" style="width:90%"></div></div></div>
-    <div class="skill-item"><div class="skill-label">Python</div><div class="skill-track"><div class="skill-fill" style="width:85%"></div></div></div>
-    <div class="skill-item"><div class="skill-label">C# / .NET</div><div class="skill-track"><div class="skill-fill" style="width:80%"></div></div></div>
-    <div class="skill-item"><div class="skill-label">JavaScript / React</div><div class="skill-track"><div class="skill-fill" style="width:72%"></div></div></div>
-    <div class="skill-item"><div class="skill-label">Java / Android</div><div class="skill-track"><div class="skill-fill" style="width:68%"></div></div></div>
-    <div class="skill-item"><div class="skill-label">SQL</div><div class="skill-track"><div class="skill-fill" style="width:73%"></div></div></div>
-    <div class="skill-item"><div class="skill-label">Docker / CI-CD</div><div class="skill-track"><div class="skill-fill" style="width:70%"></div></div></div>
-    <div class="skill-item"><div class="skill-label">CUDA / ML</div><div class="skill-track"><div class="skill-fill" style="width:62%"></div></div></div>
-  </div>
-
-  <!-- Technológiák -->
-  <div class="sb-section">
-    <h2>Eszközök &amp; Technológiák</h2><hr class="sb-line">
-    <div class="tags">
-      <span class="tag">GIT</span><span class="tag">Docker</span><span class="tag">CI-CD</span>
-      <span class="tag">CUDA</span><span class="tag">IBM Synergy</span><span class="tag">Polarion</span>
-      <span class="tag">FastAPI</span><span class="tag">PHP</span><span class="tag">Raspberry Pi</span>
-      <span class="tag">Matlab</span><span class="tag">Linux</span><span class="tag">IMU</span>
-    </div>
-  </div>
-
-  <!-- Fejlesztői környezetek -->
-  <div class="sb-section">
-    <h2>Fejlesztői környezetek</h2><hr class="sb-line">
-    <div class="dev-envs">
-      Visual Studio &nbsp;·&nbsp; JetBrains IDEs<br>
-      Android Studio &nbsp;·&nbsp; Eclipse<br>
-      Matlab &nbsp;·&nbsp; Autodesk Inventor<br>
-      Oracle SQL &nbsp;·&nbsp; MS SQL Server
-    </div>
-  </div>
-
-  <!-- Nyelvtudás -->
-  <div class="sb-section">
-    <h2>Nyelvtudás</h2><hr class="sb-line">
-    <div class="lang-item">
-      <div class="lang-header"><span class="lang-name">Magyar</span><span class="lang-level">Anyanyelv</span></div>
-      <div class="lang-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div></div>
-    </div>
-    <div class="lang-item">
-      <div class="lang-header"><span class="lang-name">Angol</span><span class="lang-level">Középfok — LinguaSap</span></div>
-      <div class="lang-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot off"></div><div class="dot off"></div></div>
-    </div>
-    <div class="lang-item">
-      <div class="lang-header"><span class="lang-name">Román</span><span class="lang-level">Középfok — érettségi</span></div>
-      <div class="lang-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot off"></div><div class="dot off"></div></div>
-    </div>
-  </div>
-
-  <!-- Tanulmányok (összefoglaló) -->
-  <div class="sb-section">
-    <h2>Tanulmányok</h2><hr class="sb-line">
-    <div class="sb-edu-item">
-      <div class="sb-edu-deg">MSc — Számítógépes Irányítási R.</div>
-      <div class="sb-edu-inst">Sapientia EMTE, Marosvásárhely</div>
-      <div class="sb-edu-year">2024 — jelen</div>
-    </div>
-    <div class="sb-edu-item">
-      <div class="sb-edu-deg">MSc — II. szintű Pedagógia modul</div>
-      <div class="sb-edu-inst">Sapientia EMTE (tömbösítve)</div>
-      <div class="sb-edu-year">2025 — jelen</div>
-    </div>
-    <div class="sb-edu-item">
-      <div class="sb-edu-deg">BSc — Számítástechnika</div>
-      <div class="sb-edu-inst">Sapientia EMTE, Marosvásárhely</div>
-      <div class="sb-edu-year">2020 — 2024</div>
-    </div>
-  </div>
-
-  <!-- Érdeklődési kör -->
-  <div class="sb-section">
-    <h2>Érdeklődési kör</h2><hr class="sb-line">
-    <div class="interest-item"><i class="fa-solid fa-fingerprint"></i>Biometria &amp; számítógépes látás</div>
-    <div class="interest-item"><i class="fa-solid fa-microchip"></i>IoT &amp; beágyazott rendszerek</div>
-    <div class="interest-item"><i class="fa-solid fa-robot"></i>Mesterséges intelligencia</div>
-    <div class="interest-item"><i class="fa-solid fa-train"></i>Vasúti automatizálás</div>
-    <div class="interest-item"><i class="fa-solid fa-chalkboard"></i>Pedagógia &amp; oktatástechnika</div>
-    <div class="interest-item"><i class="fa-solid fa-book"></i>Tudományos kutatás</div>
-  </div>
-
-</aside>
-
-<!-- ═══════════════════════════ MAIN ══════════════════════════════ -->
-<main class="main">
-
-  <!-- ── Munkatapasztalat ──────────────────────────── -->
-  <div class="main-section">
-    <div class="section-heading"><i class="fa-solid fa-briefcase"></i>Munkatapasztalat</div>
-    <hr class="section-hr">
-
-    <div class="entry">
-      <div class="entry-head">
-        <span class="entry-title">Szoftverfejlesztő — System Automation Engineer</span>
-        <span class="entry-date">2024. jan. – jelen</span>
-      </div>
-      <div class="entry-org"><i class="fa-solid fa-building"></i>&ensp;Accenture Software Solutions&ensp;·&ensp;<i class="fa-solid fa-location-dot"></i>&ensp;Marosvásárhely, RO</div>
-      <div class="entry-desc">
-        <ul>
-          <li>Vasúti ipari automatizálási rendszerek fejlesztése és karbantartása C/C++ és C# alapokon (ipari beágyazott környezet).</li>
-          <li>Rendszerbiztonsági frissítések tervezése és megvalósítása vasúti szoftverinfrastruktúrán; tesztelés virtuális és fizikai környezetekben.</li>
-          <li>IoT mérőrendszerek fejlesztése IMU szenzoros adatfeldolgozással (Python, Visual Basic); műszaki dokumentáció írása.</li>
-          <li>Cloud engineering és DevOps feladatok: CI-CD pipeline-ok kezelése, IBM Rational Change / Synergy / Polarion eszközök alkalmazása.</li>
-        </ul>
-        <div class="entry-tech" style="margin-top:5pt"><i class="fa-solid fa-code"></i>&ensp;C, C++, C#, Python, Visual Basic, GIT, Docker, IBM Rational Change, Synergy, Polarion, Linux</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── Tanulmányok ─────────────────────────────────── -->
-  <div class="main-section">
-    <div class="section-heading"><i class="fa-solid fa-graduation-cap"></i>Tanulmányok</div>
-    <hr class="section-hr">
-
-    <div class="entry">
-      <div class="entry-head">
-        <span class="entry-title">MSc — Számítógépes Irányítási Rendszerek</span>
-        <span class="entry-date">2024. szept. – jelen</span>
-      </div>
-      <div class="entry-org"><i class="fa-solid fa-university"></i>&ensp;Sapientia Erdélyi Magyar Tudományegyetem&ensp;·&ensp;Marosvásárhely, RO</div>
-    </div>
-
-    <div class="entry">
-      <div class="entry-head">
-        <span class="entry-title">MSc — II. szintű Pedagógia modul (tömbösítve)</span>
-        <span class="entry-date">2025. szept. – jelen</span>
-      </div>
-      <div class="entry-org"><i class="fa-solid fa-university"></i>&ensp;Sapientia EMTE Tanárképző Intézet&ensp;·&ensp;Marosvásárhely, RO</div>
-    </div>
-
-    <div class="entry">
-      <div class="entry-head">
-        <span class="entry-title">BSc — Számítástechnika</span>
-        <span class="entry-date">2020. szept. – 2024. júl.</span>
-      </div>
-      <div class="entry-org"><i class="fa-solid fa-university"></i>&ensp;Sapientia Erdélyi Magyar Tudományegyetem&ensp;·&ensp;Marosvásárhely, RO</div>
-      <div class="entry-desc">Záróvizsga projektje alapot adott a <em>Kézfej erezet szkenner</em> szakkönyv megírásához és a TDK-kutatási vonalhoz. Több TDK-díj és OTDK-jelölés a képzési időszak alatt.</div>
-    </div>
-
-    <div class="entry">
-      <div class="entry-head">
-        <span class="entry-title">BSc — I. szintű Pedagógia modul</span>
-        <span class="entry-date">2020. szept. – 2022. júl.</span>
-      </div>
-      <div class="entry-org"><i class="fa-solid fa-university"></i>&ensp;Sapientia EMTE Tanárképző Intézet&ensp;·&ensp;Marosvásárhely, RO</div>
-    </div>
-
-    <div class="entry">
-      <div class="entry-head">
-        <span class="entry-title">Érettségi — Matematika–Informatika tagozat</span>
-        <span class="entry-date">2016. szept. – 2020. jún.</span>
-      </div>
-      <div class="entry-org"><i class="fa-solid fa-university"></i>&ensp;Salamon Ernő Gimnázium&ensp;·&ensp;Gyergyószentmiklós, RO</div>
-    </div>
-  </div>
-
-  <!-- ── Projektek ───────────────────────────────────── -->
-  <div class="main-section">
-    <div class="section-heading"><i class="fa-solid fa-code"></i>Projektek</div>
-    <hr class="section-hr">
-
-    <div class="entry">
-      <div class="entry-head">
-        <span class="entry-title">Kézfej erezet szkenner rendszer</span>
-        <span class="entry-date">2022 – 2025</span>
-      </div>
-      <div class="entry-role">Tervező és fejlesztő (BSc kutatás → szakkönyv)</div>
-      <div class="entry-tech"><i class="fa-solid fa-code"></i>&ensp;Python · TensorFlow · OpenCV · Raspberry Pi · IR érzékelők · IoT</div>
-      <div class="entry-desc">
-        Infravörös fény segítségével a kézfej vénahálózatát láthatóvá tevő biometrikus azonosítórendszer — az ujjlenyomat-alapú azonosítók alternatívája. A vénák egyedi mintázatából MI-alapú képi adatbázis épül.
-        <ul>
-          <li>Szakkönyv publikációhoz és 2× TDK I. helyezéshez, OTDK-jelöléshez vezetett.</li>
-          <li>Kiadó: GlobeEdit, 2025 — ISBN 978-620-04-53242 (amazon.com).</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="entry">
-      <div class="entry-head">
-        <span class="entry-title">Vasúti sín állapot diagnosztikai rendszer</span>
-        <span class="entry-date">2023 – 2024</span>
-      </div>
-      <div class="entry-role">Tervező és fejlesztő (TDK projekt — Csegezi-Balázs Csongorral)</div>
-      <div class="entry-tech"><i class="fa-solid fa-code"></i>&ensp;C/C++ · IMU szenzor · IoT · Raspberry Pi · adatfeldolgozás</div>
-      <div class="entry-desc">
-        Vasúti sín geometriai és dinamikus állapotát valós időben mérő és diagnosztizáló IoT rendszer, IMU szenzoros adatfeldolgozással.
-        <ul>
-          <li>XXIII. Kari TDK — Hardverfejlesztések szekció — <strong>I. helyezés</strong> (2024).</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="entry">
-      <div class="entry-head">
-        <span class="entry-title">Spontán egérviselkedések videóelemző rendszere</span>
-        <span class="entry-date">2025 – 2026</span>
-      </div>
-      <div class="entry-role">Kutatói közreműködő (Domokos J., Molnár L., Kocsis K., Csaholczi Sz., Mody I.)</div>
-      <div class="entry-tech"><i class="fa-solid fa-code"></i>&ensp;Python · OpenCV · gépi tanulás · videóanalízis · viselkedéselemzés</div>
-      <div class="entry-desc">
-        Teljes szekvenciás spontán egérviselkedési minták videóinformáció-alapú automatikus elemzése neurológiai kutatási célra.
-        <ul>
-          <li>Elfogadott cikk: TEAM Conference 2026, Marosvásárhely.</li>
-          <li>XXV. Kari TDK <strong>I. helyezés + OTDK-jelölés</strong>; MTDK XXVII. III. helyezés + OTDK-jelölés.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="entry">
-      <div class="entry-head">
-        <span class="entry-title">Mesterséges intelligencia által támogatott oktatási rendszer</span>
-        <span class="entry-date">2025 – 2026</span>
-      </div>
-      <div class="entry-role">Fejlesztő (MSc kutatási projekt)</div>
-      <div class="entry-tech"><i class="fa-solid fa-code"></i>&ensp;Python · MI/ML · oktatási platform · pedagógia</div>
-      <div class="entry-desc">
-        Személyre szabott MI-alapú tanulási asszisztens és adaptív oktatási rendszer, a Pedagógia MSc tanulmányokkal párhuzamosan fejlesztve.
-        <ul>
-          <li>MTDK XXVII. — <strong>Dicséret + OTDK-jelölés</strong> (2026).</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── TDK Konferenciák ────────────────────────────── -->
-  <div class="main-section">
-    <div class="section-heading"><i class="fa-solid fa-chalkboard-user"></i>TDK konferenciák</div>
-    <hr class="section-hr">
-
-    <div class="conf-entry">
-      <div class="conf-title">Kézfej erezet szkenner berendezés<span class="badge">II. helyezés</span></div>
-      <div class="conf-info">
-        <span class="conf-event"><i class="fa-solid fa-chalkboard-user"></i>&ensp;XXII. Kari TDK — Hardverfejlesztések és beágyazott rendszerek szekció, Sapientia EMTE</span>
-        <span class="conf-date">Marosvásárhely, 2023. máj. 5–6.</span>
-      </div>
-    </div>
-
-    <div class="conf-entry">
-      <div class="conf-title">Kézfej erezet szkenner<span class="badge">I. díj + OTDK-jelölés</span></div>
-      <div class="conf-info">
-        <span class="conf-event"><i class="fa-solid fa-chalkboard-user"></i>&ensp;MTDK XXIV. Műszaki Tudományos Diákköri Konferencia — Alkalmazott informatika szekció</span>
-        <span class="conf-date">Temesvár, 2023. máj. 19–21.</span>
-      </div>
-    </div>
-
-    <div class="conf-entry">
-      <div class="conf-title">Kézfej erezet adatgyűjtő rendszer</div>
-      <div class="conf-info">
-        <span class="conf-event"><i class="fa-solid fa-chalkboard-user"></i>&ensp;XXIII. Kari TDK — Informatika és szoftverfejlesztés I. szekció, Sapientia EMTE</span>
-        <span class="conf-date">Marosvásárhely, 2024. ápr. 26–27.</span>
-      </div>
-    </div>
-
-    <div class="conf-entry">
-      <div class="conf-title">Vasúti sín állapot diagnosztikai rendszer <em style="font-size:7.5pt;color:#95A5A6">(Csegezi-Balázs Csongorral)</em><span class="badge">I. helyezés</span></div>
-      <div class="conf-info">
-        <span class="conf-event"><i class="fa-solid fa-chalkboard-user"></i>&ensp;XXIII. Kari TDK — Hardverfejlesztések és beágyazott rendszerek I. szekció, Sapientia EMTE</span>
-        <span class="conf-date">Marosvásárhely, 2024. ápr. 26–27.</span>
-      </div>
-    </div>
-
-    <div class="conf-entry">
-      <div class="conf-title">Kézfej erezet adatgyűjtő rendszer</div>
-      <div class="conf-info">
-        <span class="conf-event"><i class="fa-solid fa-chalkboard-user"></i>&ensp;37. Országos Tudományos Diákköri Konferencia (OTDK '70) — Műszaki Tudományi szekció</span>
-        <span class="conf-date">Debrecen, 2025. ápr. 23.</span>
-      </div>
-    </div>
-
-    <div class="conf-entry">
-      <div class="conf-title">Mesterséges intelligencia által támogatott oktatási rendszer</div>
-      <div class="conf-info">
-        <span class="conf-event"><i class="fa-solid fa-chalkboard-user"></i>&ensp;XXV. Kari TDK — Informatika és szoftverfejlesztés II. szekció, Sapientia EMTE</span>
-        <span class="conf-date">Marosvásárhely, 2026. máj. 8–9.</span>
-      </div>
-    </div>
-
-    <div class="conf-entry">
-      <div class="conf-title">Spontán egérviselkedések teljes szekvenciáinak videóinformáció-alapú elemzése<span class="badge">I. helyezés + OTDK-jelölés</span></div>
-      <div class="conf-info">
-        <span class="conf-event"><i class="fa-solid fa-chalkboard-user"></i>&ensp;XXV. Kari TDK — Informatika és szoftverfejlesztés II. szekció, Sapientia EMTE</span>
-        <span class="conf-date">Marosvásárhely, 2026. máj. 8–9.</span>
-      </div>
-    </div>
-
-    <div class="conf-entry">
-      <div class="conf-title">Spontán egérviselkedések teljes szekvenciáinak videóinformáció-alapú elemzése<span class="badge">III. helyezés + OTDK-jelölés</span></div>
-      <div class="conf-info">
-        <span class="conf-event"><i class="fa-solid fa-chalkboard-user"></i>&ensp;MTDK XXVII. Erdélyi Műszaki TDK — Alkalmazott informatika szekció</span>
-        <span class="conf-date">Temesvár, 2026. máj. 15–17.</span>
-      </div>
-    </div>
-
-    <div class="conf-entry">
-      <div class="conf-title">Mesterséges intelligencia által támogatott oktatási rendszer<span class="badge">Dicséret + OTDK-jelölés</span></div>
-      <div class="conf-info">
-        <span class="conf-event"><i class="fa-solid fa-chalkboard-user"></i>&ensp;MTDK XXVII. Erdélyi Műszaki TDK — Alkalmazott informatika szekció</span>
-        <span class="conf-date">Temesvár, 2026. máj. 15–17.</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── Tudományos eredmények & Versenyeredmények ───── -->
-  <div class="main-section">
-    <div class="section-heading"><i class="fa-solid fa-award"></i>Tudományos eredmények &amp; Versenyeredmények</div>
-    <hr class="section-hr">
-
-    <!-- Szakkönyv -->
-    <div class="pub-type-label">Szakkönyv</div><hr class="pub-type-line">
-    <div class="entry">
-      <div class="entry-head">
-        <span class="entry-title">Kézfej erezet szkenner — Rendszer, mely az ujjlenyomat alapú azonosítók alternatívája lehet</span>
-        <span class="entry-date">2025</span>
-      </div>
-      <div class="entry-org">GlobeEdit &ensp;·&ensp; ISBN 978-620-04-53242 &ensp;·&ensp; amazon.com</div>
-      <div class="entry-desc">Infravörös fény segítségével a kézfej vénahálózatát láthatóvá tevő szkennert mutat be; a vénák egyedi mintázata biometrikus azonosításra alkalmas, a rendszer célja MI-feldolgozható képi adatbázis létrehozása.</div>
-    </div>
-
-    <!-- Konferencia cikk -->
-    <div class="pub-type-label">Konferencia előadás és publikáció</div><hr class="pub-type-line">
-    <div class="entry">
-      <div class="entry-head">
-        <span class="entry-title">Video-based analysis of full-sequence spontaneous mouse behavior</span>
-        <span class="entry-date">2026. szept. 10–12.</span>
-      </div>
-      <div class="entry-org">TEAM Conference — 12th International Scientific and Expert Conference of the International TEAM Society &ensp;·&ensp; Marosvásárhely, RO</div>
-      <div class="entry-desc">Szerzők: András VASI, József DOMOKOS, László MOLNÁR, Katalin KOCSIS, Szabolcs CSAHOLCZI, István MODY. (leadott és elfogadott dolgozat)</div>
-    </div>
-
-    <!-- Szakmai előadás -->
-    <div class="pub-type-label">Szakmai előadás</div><hr class="pub-type-line">
-    <div class="entry">
-      <div class="entry-head">
-        <span class="entry-title">Accenture Industry X: From Tools to Teammates</span>
-        <span class="entry-date">2026. ápr. 14.</span>
-      </div>
-      <div class="entry-org">Sapientia EMTE Marosvásárhelyi Kar (231-es terem) &ensp;·&ensp; Munkahelyi közreműködéssel</div>
-      <div class="entry-desc">Önálló szakmai előadás a mesterséges intelligencia reformjáról az ipar, a programozók és a nagyvállalatok mindennapi életében. Részletek: ms.sapientia.ro</div>
-    </div>
-
-    <!-- Kutatói közreműk. -->
-    <div class="pub-type-label">Kutatói közreműködés</div><hr class="pub-type-line">
-    <div class="entry">
-      <div class="entry-head">
-        <span class="entry-title">IoT és a vasút – Az infrastruktúra jövője?</span>
-        <span class="entry-date">2024. máj.</span>
-      </div>
-      <div class="entry-org">Today Software Magazine, 143. kiadás &ensp;·&ensp; todaysoftmag.ro</div>
-      <div class="entry-desc">Kutatócsapat tagjaként közreműközés az „IoT și calea ferată – Infrastructura viitorului?" c. szakcikk elkészítésében. Igazolja: dr. Sándor Hunor (Accenture Industry X, MES MOM Manager).</div>
-    </div>
-
-    <!-- Versenyeredmények -->
-    <div class="pub-type-label">Versenyeredmények</div><hr class="pub-type-line">
-
-    <div class="award-row">
-      <div class="award-head">
-        <span class="award-name">Revolutionize Industry with IoT: Academy and Masterclass</span>
-        <span class="award-prize"><strong>I. díj</strong> &ensp;— 2023. febr. 24–25.</span>
-      </div>
-      <div class="award-org"><i class="fa-solid fa-building"></i>&ensp;Accenture &ensp;·&ensp; IoT rendszertervezői és megvalósítási verseny</div>
-    </div>
-
-    <div class="award-row">
-      <div class="award-head">
-        <span class="award-name">SapiLineTracer powered by Accenture — robotépítő verseny</span>
-        <span class="award-prize"><strong>I. díj</strong> &ensp;— 2024. ápr. 16.</span>
-      </div>
-      <div class="award-org"><i class="fa-solid fa-building"></i>&ensp;Sapientia EMTE, Marosvásárhely &ensp;·&ensp; ügyességi futam</div>
-    </div>
-
-    <div class="award-row">
-      <div class="award-head">
-        <span class="award-name">VI. Innover — Innovációs Csapatverseny</span>
-        <span class="award-prize">Résztvevő &ensp;— 2024. máj. 13.</span>
-      </div>
-      <div class="award-org"><i class="fa-solid fa-building"></i>&ensp;Sapientia EMTE, Marosvásárhely</div>
-    </div>
-
-  </div>
-
+<header><div><h1>Egyházadó</h1><div id="sum">0 lej</div><div id="sub"></div></div></header>
+<main>
+<form id="f" autocomplete="off" novalidate>
+  <button type="button" id="scan">Igazolvány beolvasása</button>
+  <input id="photo" type="file" accept="image/*" capture="environment" hidden>
+  <p id="smsg" class="small" role="status">Fektetve, árnyék és csillogás nélkül fotózd, hogy a kártya kitöltse a képet.</p>
+  <div id="lines"></div>
+  <label for="name">Név</label>
+  <input id="name" autocapitalize="words" maxlength="120">
+  <label for="addr">Cím</label>
+  <textarea id="addr" rows="2" maxlength="300"></textarea>
+  <div class="row"><button type="button" id="gps">Cím GPS alapján</button></div>
+  <p id="gmsg" class="small" role="status"></p>
+  <div id="hints" class="row"></div>
+  <label for="amount">Összeg (lej)</label>
+  <input id="amount" inputmode="decimal" placeholder="0">
+  <div class="row"><button id="save">Mentés</button><button type="button" id="cancel" hidden>Mégse</button></div>
+  <div id="msg" role="status"></div>
+</form>
+<button id="undo" hidden>Törlés visszavonása</button>
+<div class="top"><h2>Befizetések</h2><button id="csv">CSV letöltése</button></div>
+<input id="q" type="search" placeholder="Keresés név vagy cím szerint" aria-label="Keresés">
+<ul id="list"></ul>
+<p id="off" class="small" role="status"></p>
+<p class="small">Az igazolvány fotóját a telefon dolgozza fel, az app nem küldi el és nem menti. A személyi számot nem veszi át. Az adatok csak ezen a telefonon, ebben a böngészőben vannak. Címkereséskor csak a koordináta megy ki az OpenStreetMaphez. Címadatok: © OpenStreetMap közreműködői.</p>
 </main>
-</div><!-- .cv-wrap -->
+<script src="tesseract.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), KEY='egyhazado.v1';
+let scanNo=0, worker=null;
+let rows=[], pos=null, editing=null, auto='', seq=0, deleted=null, broken=false;
+try{rows=JSON.parse(localStorage.getItem(KEY)||'[]')}
+catch{broken=true}
+const store=next=>{
+  if(broken){say('A tárolt adatok nem olvashatók, ezért nem írom felül őket.');return false}
+  try{localStorage.setItem(KEY,JSON.stringify(next));rows=next;return true}
+  catch{say('Nem sikerült menteni: a böngésző nem engedi a tárolást.');return false}
+};
+const say=t=>$('msg').textContent=t;
+const money=b=>(b/100).toLocaleString('hu-HU',{minimumFractionDigits:b%100?2:0,maximumFractionDigits:2})+' lej';
+const day=t=>new Date(t).toDateString();
+
+// "1 200", "1.200", "1.200,50", "50,5" -> bani
+function parse(s){
+  s=s.replace(/\s/g,'');
+  if(/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(s)) s=s.replace(/\./g,'');
+  s=s.replace(',','.');
+  return /^\d{1,8}(\.\d{1,2})?$/.test(s)?Math.round(+s*100):0;
+}
+function dist(a,b){
+  const r=Math.PI/180, x=(b.lon-a.lon)*r*Math.cos((a.lat+b.lat)/2*r), y=(b.lat-a.lat)*r;
+  return Math.hypot(x,y)*6371000;
+}
+function hint(text,label){
+  const b=document.createElement('button'); b.type='button'; b.textContent=label+text;
+  b.onclick=()=>{$('addr').value=text; auto=text; $('hints').textContent=''};
+  $('hints').append(b);
+}
+const getPos=()=>new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,{enableHighAccuracy:true,timeout:15000,maximumAge:0}));
+
+async function locate(){
+  const my=++seq, g=t=>{if(my===seq)$('gmsg').textContent=t};
+  $('hints').textContent=''; pos=null;
+  if(!window.isSecureContext||!navigator.geolocation) return g('A GPS csak https:// címről megnyitva működik. A cím kézzel beírható.');
+  g('Helymeghatározás…');
+  let p;
+  try{p=await getPos()}
+  catch(e){return g(e.code===1?'A helyhozzáférés le van tiltva. Engedélyezd a böngészőben, vagy írd be a címet.':'Nincs GPS-jel. Próbáld újra, vagy írd be a címet.')}
+  if(my!==seq) return;
+  pos={lat:p.coords.latitude,lon:p.coords.longitude,acc:Math.round(p.coords.accuracy)};
+  const here=pos, seen=new Set();
+  rows.filter(r=>r.lat!=null&&dist(r,here)<60).sort((a,b)=>dist(a,here)-dist(b,here)).forEach(r=>{
+    if(seen.size<2&&!seen.has(r.addr)){seen.add(r.addr);hint(r.addr,'Korábbi, közeli: ')}
+  });
+  g('Cím keresése…');
+  try{
+    const c=new AbortController(), t=setTimeout(()=>c.abort(),10000);
+    const res=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1&accept-language=hu&lat=${here.lat}&lon=${here.lon}`,{signal:c.signal});
+    if(!res.ok) throw 0;
+    const d=await res.json(); clearTimeout(t);
+    if(my!==seq) return;
+    const a=d.address||{}, town=a.village||a.town||a.city||a.hamlet||a.municipality||'';
+    const street=[a.road||(a.house_number?town:''),a.house_number].filter(Boolean).join(' ');
+    const text=[street,a.road||!a.house_number?town:'',a.county,a.postcode].filter(Boolean).join(', ')||d.display_name;
+    if(!text) throw 0;
+    const cur=$('addr').value.trim();
+    if(!cur||cur===auto){$('addr').value=text;auto=text}
+    else if(cur!==text) hint(text,'Javaslat: ');
+    g(`Pontosság: kb. ${here.acc} m. `+(a.house_number?'Ellenőrizd a házszámot.':'A házszám nem ismert, írd be.'));
+  }catch{g(`A hely megvan (kb. ${here.acc} m), de a cím nem kereshető le. Írd be kézzel.`)}
+}
+
+function reset(){
+  seq++; $('f').reset(); pos=null; auto=''; editing=null;
+  $('hints').textContent=''; $('gmsg').textContent='';
+  scanNo++; $('lines').textContent=''; $('smsg').textContent=''; $('scan').disabled=false;
+  $('save').textContent='Mentés'; $('cancel').hidden=true;
+}
+function render(){
+  const total=a=>a.reduce((s,r)=>s+r.bani,0), today=rows.filter(r=>day(r.t)===day(Date.now()));
+  $('sum').textContent=money(total(today));
+  $('sub').textContent=`ma, ${today.length} befizetés · összesen ${money(total(rows))} (${rows.length})`;
+  const q=$('q').value.trim().toLocaleLowerCase('hu');
+  const shown=rows.filter(r=>(r.name+' '+r.addr).toLocaleLowerCase('hu').includes(q)).sort((a,b)=>b.t-a.t);
+  $('list').textContent='';
+  if(!shown.length){const li=document.createElement('li');li.textContent=q?'Nincs találat.':'Még nincs rögzített befizetés.';$('list').append(li)}
+  for(const r of shown){
+    const li=document.createElement('li');
+    li.innerHTML='<div class="l"><span></span><b></b></div><p></p><p class="small"></p><div class="row"><button>Szerkesztés</button><button>Törlés</button></div>';
+    const [p1,p2]=li.querySelectorAll('p'), [e,d]=li.querySelectorAll('button');
+    li.querySelector('span').textContent=r.name; li.querySelector('b').textContent=money(r.bani);
+    p1.textContent=r.addr; p2.textContent=new Date(r.t).toLocaleString('hu-HU',{dateStyle:'medium',timeStyle:'short'});
+    e.onclick=()=>{
+      reset(); editing=r.id; $('name').value=r.name; $('addr').value=r.addr; $('amount').value=String(r.bani/100).replace('.',',');
+      $('save').textContent='Módosítás mentése'; $('cancel').hidden=false; say(''); scrollTo(0,0); $('name').focus();
+    };
+    d.onclick=()=>{
+      if(!store(rows.filter(x=>x.id!==r.id))) return;
+      deleted=r; $('undo').hidden=false; if(editing===r.id) reset();
+      say(`${r.name} törölve.`); render(); $('undo').scrollIntoView({block:'center'});
+    };
+    $('list').append(li);
+  }
+}
+$('f').onsubmit=ev=>{
+  ev.preventDefault();
+  const name=$('name').value.trim(), addr=$('addr').value.trim(), bani=parse($('amount').value);
+  const bad=!name?['name','Írd be a nevet.']:!addr?['addr','Írd be a címet.']:!bani?['amount','Írj be érvényes összeget.']:null;
+  if(bad){say(bad[1]);$(bad[0]).focus();return}
+  const loc=pos?{lat:pos.lat,lon:pos.lon}:{};
+  const next=editing?rows.map(r=>r.id===editing?{...r,name,addr,bani,...loc}:r)
+    :[...rows,{id:Date.now()+'-'+Math.random().toString(36).slice(2),t:Date.now(),name,addr,bani,...loc}];
+  if(!store(next)) return;
+  reset(); $('undo').hidden=true; deleted=null; say(`Mentve: ${name}, ${money(bani)}`); render();
+  document.activeElement.blur();
+};
+$('undo').onclick=()=>{if(deleted&&store([...rows,deleted])){deleted=null;$('undo').hidden=true;say('Visszaállítva.');render()}};
+$('cancel').onclick=()=>{reset();say('')};
+$('gps').onclick=locate;
+$('q').oninput=render;
+// a következő háznál a név beírásakor magától újra keres
+$('name').oninput=()=>{if(!editing&&!pos&&!$('addr').value&&!$('gmsg').textContent)locate()};
+$('csv').onclick=()=>{
+  if(!rows.length) return say('Még nincs mit letölteni.');
+  const c=s=>{s=String(s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+  const two=n=>String(n).padStart(2,'0');
+  const out=[['Dátum','Név','Cím','Összeg (lej)'],...rows.map(r=>{const d=new Date(r.t);
+    return [`${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}`,r.name,r.addr,(r.bani/100).toFixed(2).replace('.',',')]})];
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+out.map(r=>r.map(c).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+  a.download='egyhazado.csv'; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+// ---- igazolványolvasó ----
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z]/g,'');
+const title=s=>s.toLocaleLowerCase('hu').replace(/(^|[\s-])(\p{L})/gu,(m,a,b)=>a+b.toLocaleUpperCase('hu'));
+const cleanName=s=>s.replace(/[^\p{L}\s-]/gu,' ').split(/\s+/).filter(w=>w.length>1&&w===w.toLocaleUpperCase('hu')).join(' ');
+function readCard(text){
+  const L=text.split('\n').map(x=>x.trim()).filter(Boolean);
+  const isFirst=x=>/pr[eé]nu|pr[eé]nom|first\s*nam/i.test(x), isLast=x=>!isFirst(x)&&/\bnume|\bnom\b|last\s*nam/i.test(x);
+  const isAddr=x=>/domicil|adress|address/i.test(x), isEnd=x=>/emis|issued|d[eé]livr|valabil|validi|IDROU|<</i.test(x);
+  const label=x=>isFirst(x)||isLast(x)||isAddr(x)||isEnd(x)||/cet[aăâ][tț]|nation|loc\s*na|lieu|place of|\bsex/i.test(x);
+  const after=f=>{const i=L.findIndex(f);if(i<0)return '';for(const x of L.slice(i+1,i+3)){if(label(x))break;const n=cleanName(x);if(n)return n}return ''};
+  let last=after(isLast), first=after(isFirst), mLast='', mFirst='';
+  for(const x of L){
+    const m=x.replace(/[«‹]/g,'<').replace(/\s/g,'').toUpperCase().match(/^.{0,3}ROU([A-Z][A-Z<]*?)<{2,}([A-Z][A-Z<]*)/);
+    if(m){mLast=m[1].replace(/<+/g,' ').trim();mFirst=m[2].split('<<')[0].replace(/<+/g,' ').trim();break}
+  }
+  const agree=!!mLast&&fold(last)===fold(mLast)&&fold(first)===fold(mFirst);
+  if(!agree&&mLast&&mFirst){ if(fold(last)!==fold(mLast))last=mLast; if(fold(first)!==fold(mFirst))first=mFirst }
+  let addr=[]; const i=L.findIndex(isAddr);
+  if(i>=0) for(const x of L.slice(i+1,i+4)){ if(isEnd(x)||/\d{13}/.test(x.replace(/\s/g,'')))break; if(/\p{L}{2}/u.test(x))addr.push(x.replace(/^[^\p{L}\d]+|[^\p{L}\d.]+$/gu,'')) }
+  addr=addr.slice(0,2).join(', ');
+  // személyi szám és gépi sorok soha nem jelennek meg
+  const rest=L.filter(x=>!/\d{9,}/.test(x.replace(/\s/g,''))&&!/[<«]/.test(x)&&!/\bCNP\b/i.test(x)&&/\p{L}{3}/u.test(x));
+  return {name:first&&last?title(last+' '+first):'',addr,agree,rest};
+}
+async function toCanvas(file,turn){
+  const b=await createImageBitmap(file,{imageOrientation:'from-image'}), k=Math.min(2,2000/Math.max(b.width,b.height));
+  const w=Math.round(b.width*k), h=Math.round(b.height*k), c=document.createElement('canvas');
+  c.width=turn?h:w; c.height=turn?w:h;
+  const x=c.getContext('2d',{willReadFrequently:true});
+  x.translate(c.width/2,c.height/2); x.rotate(turn*Math.PI/180); x.drawImage(b,-w/2,-h/2,w,h); b.close();
+  const im=x.getImageData(0,0,c.width,c.height), d=im.data, hist=new Uint32Array(256);
+  for(let i=0;i<d.length;i+=4) hist[d[i]=(d[i]*3+d[i+1]*6+d[i+2])/10]++;
+  const n=d.length/4; let lo=0,hi=255,s=0;
+  while((s+=hist[lo])<n*.01)lo++; s=0; while((s+=hist[hi])<n*.4&&hi>lo+40)hi--;
+  for(let i=0;i<d.length;i+=4) d[i]=d[i+1]=d[i+2]=(d[i]-lo)*255/Math.max(1,hi-lo);
+  x.putImageData(im,0,0); return c;
+}
+const getWorker=()=>worker??=Tesseract.createWorker(['hun','ron'],1,{workerPath:'worker.min.js',corePath:'tesseract-core-simd-lstm.wasm.js',langPath:'.',workerBlobURL:false,cacheMethod:'none'})
+  .catch(e=>{worker=null;throw e});
+$('scan').onclick=()=>$('photo').click();
+$('photo').onchange=async()=>{
+  const file=$('photo').files[0]; $('photo').value=''; if(!file) return;
+  const my=++scanNo, m=t=>{if(my===scanNo)$('smsg').textContent=t};
+  $('scan').disabled=true; $('lines').textContent=''; m('Felismerő indítása…');
+  try{
+    const w=await getWorker(); let r=null;
+    for(const turn of [0,90,270]){
+      m(turn?'Elforgatva is megnézem…':'Szöveg olvasása…');
+      const c=await toCanvas(file,turn), out=await w.recognize(c,{rotateAuto:true}); c.width=c.height=0;
+      if(my!==scanNo) return;
+      const x=readCard(out.data.text);
+      if(!r||+!!x.name+!!x.addr>+!!r.name+!!r.addr) r=x;
+      if(r.name||r.addr) break;
+    }
+    if(r.name) $('name').value=r.name;
+    if(r.addr){const old=$('addr').value.trim(); $('addr').value=r.addr; auto=''; if(old&&old!==r.addr) hint(old,'Előző cím: ')}
+    if(/ă/i.test(r.name)){
+      const b=document.createElement('button'), to=r.name.replace(/ă/g,'á').replace(/Ă/g,'Á');
+      b.type='button'; b.textContent='Magyar ékezettel: '+to; b.onclick=()=>{$('name').value=to;b.remove()}; $('lines').append(b);
+    }
+    const miss=[!r.name&&'a nevet',!r.addr&&'a címet'].filter(Boolean).join(' és ');
+    m(miss?`Nem találtam meg ${miss}. Fotózd újra, írd be, vagy válassz a felismert sorokból.`
+      :r.agree?'Beolvasva. Ellenőrizd a nevet és a címet.':'Beolvasva, de a név bizonytalan. Ellenőrizd betűről betűre.');
+    if(miss) for(const t of r.rest.slice(0,14)){
+      const li=document.createElement('div'); li.className='ln'; li.textContent=t;
+      const g=document.createElement('div'); g.className='row';
+      for(const [id,txt] of [['name','Névhez'],['addr','Címhez']]){const b=document.createElement('button');b.type='button';b.textContent=txt;
+        b.onclick=()=>{$(id).value=($(id).value+' '+t).trim();if(id==='addr')auto=''};g.append(b)}
+      li.append(g); $('lines').append(li);
+    }
+  }catch(e){console.error(e);m('A beolvasás nem sikerült. Próbáld újra, vagy írd be kézzel.')}
+  finally{if(my===scanNo)$('scan').disabled=false}
+};
+if('serviceWorker' in navigator&&window.isSecureContext){
+  $('off').textContent='Offline mód letöltése (kb. 9 MB)…';
+  navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready)
+    .then(()=>$('off').textContent='Offline használatra kész.',()=>$('off').textContent='Az offline mód nem települt. Töltsd újra az oldalt netkapcsolattal.');
+}
+render();
+if(broken) say('A tárolt adatok nem olvashatók.');
+locate();
+}
+</script>
 </body>
 </html>
